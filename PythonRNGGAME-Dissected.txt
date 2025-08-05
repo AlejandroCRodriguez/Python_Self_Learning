@@ -1,0 +1,44 @@
+# This document does not edit code. It simply identifies the lines of what the code is doing
+
+import random # This line makes it so that a RNG is usable based on this document
+
+def guess_number():   # I am not familiar with def
+    number_to_guess = random.randint(1, 100)  # Reference import here. RNG here. Range of RNG is here. Right now 1 to 100
+    attempts = 0               # Initializer of attempts. presumes no attempts made previously
+    guessed_correctly = False  # If this is true game would automatically finish
+    correct_guesses = []  # confirmation that it is a correct guess?
+
+    print("Welcome to the Guess the Number Game!")
+    print("I'm thinking of a number between 1 and 100.")
+
+#The print section is instruction for the game. 
+
+    while not guessed_correctly:   # This is a while loop. Pretty sure this is tied to automation.  
+        player_guess = input("Enter your guess: ")  # This prompts input for the player
+        
+        try:
+            player_guess = int(player_guess)    # This is a variable being applied as an integer. From what I can tell, so no decimal numbers used. 
+            attempts += 1			# Incrementally add to attempts with each attempt made
+            
+            if player_guess < number_to_guess:   # User guess is below the random number generated number. 
+                print("Too low! Try again.")     # Gives a hint
+            elif player_guess > number_to_guess: # User guess is higher than the random number that is generated
+                print("Too high! Try again.")    # Gives a hint
+            else:
+                guessed_correctly = True
+                correct_guesses.append(player_guess)
+                print(f"Congratulations! You guessed the number {number_to_guess} correctly!") # Tells user that they won with their guess
+            
+            # Echo out number of guesses and any correct numbers
+            print(f"Number of guesses so far: {attempts}")
+            if correct_guesses:
+                print(f"Correct numbers guessed: {correct_guesses}") # Tells user how many guesses made so far. I did not generate the next line.
+            print()  # Empty line for better readability
+            
+        except ValueError:
+            print("Please enter a valid integer.") # In case the user inputs a letter and not a number
+
+    print(f"Game completed in {attempts} attempts!") # Tells user how many guesses it took to win
+
+if __name__ == "__main__":    #not sure what this is. Useless code?
+    guess_number()   # Has to be related to def guess_number(): at the beginning. Closing portion?

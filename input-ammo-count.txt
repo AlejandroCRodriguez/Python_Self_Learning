@@ -1,0 +1,20 @@
+print("Enter your current ammo count")
+maxammo = 250
+current_ammo = int(input())
+ammo_percent = (current_ammo / maxammo) * 100
+
+if current_ammo == maxammo:
+	print("You are full on ammo.")
+elif ammo_percent >= 75:
+	print("You are high on ammo.")
+elif ammo_percent > 50:
+	print("You are above half on ammo.")
+elif ammo_percent == 50:
+	print("You are at half ammo.")
+elif ammo_percent >= 25:
+	print("Ammo is low.")
+elif ammo_percent >= 1:
+	print("Ammo is at critical levels. Resupply as soon as possible.")
+else:
+	print("You are out of ammo.")
+

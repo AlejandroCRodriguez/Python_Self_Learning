@@ -1,0 +1,11 @@
+
+Weather = "Cloudy"
+
+if Weather == "Sunny":
+	print("The weather is sunny.")
+elif Weather == "Raining":
+	print("The weather today is wet and rainy.")
+elif Weather == "Thunderstorm"
+	print("There is a thunderstorm for the weather today.")
+else:
+	print("An error has occurred in the system")
